@@ -1,0 +1,60 @@
+LISTA 1, QUESTÃO 22
+
+public class People
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+        public People Father { get; set; }
+        public People Mother { get; set; }
+
+        public People(string Name, int Age)
+        {
+            this.Name = Name;
+            this.Age = Age;
+        }
+
+        public People(string Name, int Age, People Father, People Mother)
+        {
+            this.Name = Name;
+            this.Age = Age;
+            this.Father = Father;
+            this.Mother = Mother;
+        }
+
+        public void displayTree() // Método para exibir as informações da família
+        {
+            System.Console.WriteLine($"Nome: {Name}, Idade: {Age}");
+            
+            if (Father != null)
+            {
+                Console.WriteLine("Árvore do Pai:");
+                System.Console.WriteLine($"Pai: {Father.Name} e {Father.Age} anos.");
+            }
+
+            if (Mother != null)
+            {
+                Console.WriteLine("Árvore da Mãe:");
+                System.Console.WriteLine($"Mãe: {Mother.Name} e {Mother.Age} anos.");
+            }
+
+            System.Console.WriteLine();
+        }
+    }
+
+public class Program { 
+    static void Main(string[] args)
+    {
+        People grandfatherPaternal = new People("José", 75);
+        People grandmotherPaternal = new People("Maria", 72);
+
+        People grandfatherMaternal  = new People("Carlos", 70);
+        People grandmotherMaternal = new People("Ana", 68);
+
+        People father = new People("Paulo", 45, grandfatherPaternal, grandmotherPaternal);
+        People mother = new People("Lucia", 43, grandfatherMaternal, grandmotherMaternal);
+
+        People son = new People("Pedro", 20, father, mother);
+
+        son.displayTree();
+    }
+}

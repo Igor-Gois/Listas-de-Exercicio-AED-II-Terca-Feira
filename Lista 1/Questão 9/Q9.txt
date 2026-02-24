@@ -1,0 +1,7 @@
+Lista de Exercícios I Questão 9
+
+A saída do programa seria:
+2, 2, 1
+2, 3, 1
+2, 4, 1
+4, 4, 1

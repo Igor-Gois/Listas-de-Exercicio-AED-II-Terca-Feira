@@ -1,0 +1,175 @@
+Lista de Exercicios III | Nivel Médio - Questão 4
+
+using System;
+
+namespace AnimaisEstimacao
+{
+    // ============================================
+    //  CLASSE ANIMAL
+    // ============================================
+    // Esta classe representa um animal de estimação
+    // com nome e tipo como características principais
+    class Animal
+    {
+        // ============================================
+        //  DADOS PRIVADOS
+        // ============================================
+        // Estes são os dados internos da classe
+        // Sao privados para garantir o encapsulamento
+
+        private string nome;
+        private string tipo;
+
+        // ============================================
+        // MÉTODOS DE ACESSO (GETTERS E SETTERS)
+        // ============================================
+        // Estes métodos permitem ler e modificar
+        // os dados privados de forma controlada
+
+        // Método para ler o nome do animal
+        public string GetNome()
+        {
+            return nome;
+        }
+
+        // Método para definir o nome do animal
+        public void SetNome(string novoNome)
+        {
+            nome = novoNome;
+        }
+
+        // Método para ler o tipo do animal
+        public string GetTipo()
+        {
+            return tipo;
+        }
+
+        public void SetTipo(string novoTipo)
+        {
+          
+            string tipoMinusculo = novoTipo.ToLower();
+
+            // Verifica se o tipo informado é válido
+            if (tipoMinusculo == "cachorro" || 
+                tipoMinusculo == "gato" || 
+                tipoMinusculo == "peixe")
+            {
+                // Tipo válido, armazena como informado
+                tipo = tipoMinusculo;
+            }
+            else
+            {
+                // Tipo inválido, define como "peixe" por padrão
+                Console.WriteLine($" Tipo '{novoTipo}' inválido! Definindo como 'peixe'.");
+                tipo = "peixe";
+            }
+        }
+
+        // ============================================
+        //  MÉTODO PARA EXIBIR DADOS
+        // ============================================
+        // Exibe na tela as informações do animal
+
+        public void ExibirDados()
+        {
+            Console.WriteLine($"  Nome do animal: {nome}");
+            Console.WriteLine($"  Tipo do animal: {tipo}");
+        }
+    }
+
+    // ============================================
+    //  CLASSE PRINCIPAL (PROGRAM)
+    // ============================================
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("========================================");
+            Console.WriteLine(" CONTAGEM DE ANIMAIS DE ESTIMAÇÃO ");
+            Console.WriteLine("========================================");
+
+            // ============================================
+            //  DECLARAÇÃO DE VARIÁVEIS
+            // ============================================
+            const int TOTAL_ANIMAIS = 5;
+            Animal[] animais = new Animal[TOTAL_ANIMAIS];
+
+            // Contadores para cada tipo de animal
+            int quantidadeCachorros = 0;
+            int quantidadeGatos = 0;
+            int quantidadePeixes = 0;
+
+            // ============================================
+            //  COLETA DE DADOS DOS 5 ANIMAIS
+            // ============================================
+
+            for (int i = 0; i < TOTAL_ANIMAIS; i++)
+            {
+                Console.WriteLine($"\n--- Animal {i + 1} ---");
+
+                // Cria um novo objeto Animal
+                Animal animal = new Animal();
+
+                Console.Write("Digite o nome do animal: ");
+                string nomeInformado = Console.ReadLine();
+                animal.SetNome(nomeInformado);
+
+                Console.Write("Digite o tipo do animal (cachorro/gato/peixe): ");
+                string tipoInformado = Console.ReadLine();
+                animal.SetTipo(tipoInformado);
+
+                // Armazena o animal no array
+                animais[i] = animal;
+            }
+
+            // ============================================
+            //  CONTAGEM DOS TIPOS DE ANIMAIS
+            // ============================================
+
+            Console.WriteLine("\n========================================");
+            Console.WriteLine("  DADOS DOS ANIMAIS ");
+            Console.WriteLine("========================================");
+
+            for (int i = 0; i < TOTAL_ANIMAIS; i++)
+            {
+                Console.WriteLine($"\n--- Animal {i + 1} ---");
+                animais[i].ExibirDados();
+
+                string tipo = animais[i].GetTipo();
+                switch (tipo)
+                {
+                    case "cachorro":
+                        quantidadeCachorros++;
+                        break;
+                    case "gato":
+                        quantidadeGatos++;
+                        break;
+                    case "peixe":
+                        quantidadePeixes++;
+                        break;
+                }
+            }
+
+            // ============================================
+            // EXIBIÇÃO DO RESULTADO FINAL
+            // ============================================
+
+            Console.WriteLine("\n========================================");
+            Console.WriteLine(" RESULTADO FINAL ");
+            Console.WriteLine("========================================");
+
+            Console.WriteLine("\nQuantidade de cada tipo de animal:");
+            Console.WriteLine($"  Cachorros: {quantidadeCachorros}");
+            Console.WriteLine($"  Gatos:     {quantidadeGatos}");
+            Console.WriteLine($"  Peixes:    {quantidadePeixes}");
+            
+            int totalAnimaisInformados = quantidadeCachorros + 
+                                         quantidadeGatos + 
+                                         quantidadePeixes;
+            Console.WriteLine($"\n Totalde animais: {totalAnimaisInformados}");
+
+            Console.WriteLine("\nPressione qualquer tecla para sair...");
+            Console.ReadKey();
+        }
+    }
+}

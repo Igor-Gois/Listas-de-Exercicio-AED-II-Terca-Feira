@@ -1,0 +1,111 @@
+Lista de Exercicios III | Nivel Médio - Questão 1
+
+using System;
+
+namespace CalculoAreaRetangulo
+{
+    // ============================================
+    //  CLASSE RETÂNGULO
+    // ============================================
+    // A classe representa um retângulo/quadrado
+    // com suas propriedades e métodos relacionados
+    class Retangulo
+    {
+        // ============================================
+        //  PROPRIEDADES DA CLASSE
+        // ============================================
+
+        // Armazena o valor da base do retângulo
+        public double Base { get; set; }
+
+        // Armazena o valor da altura do retângulo
+        public double Altura { get; set; }
+
+        // ============================================
+        // PROPRIEDADE CALCULADA - ÁREA
+        // ============================================
+        // Esta propriedade calcula e retorna a área
+        // automaticamente sempre que for acessada
+        // Não precisa ser armazenada, é calculada!
+
+        public double Area
+        {
+            get
+            {
+                // A área de um retângulo é: baseXaltura
+                return Base * Altura;
+            }
+        }
+
+        // ============================================
+        //  MÉTODO CONSTRUTOR
+        // ============================================
+        // Inicializa o retângulo com base e altura
+
+        public Retangulo(double baseRetangulo, double alturaRetangulo)
+        {
+            Base = baseRetangulo;
+            Altura = alturaRetangulo;
+        }
+
+        // ============================================
+        //  MÉTODO PARA EXIBIR DADOS
+        // ============================================
+        // Exibe todas as informações do retângulo na tela
+
+        public void ExibirDados()
+        {
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine("DADOS DO RETÂNGULO");
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine($"  Base:    {Base:F2} cm");
+            Console.WriteLine($"  Altura:  {Altura:F2} cm");
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine($"ÁREA: {Area:F2} cm²");
+            Console.WriteLine("----------------------------------------");
+        }
+    }
+
+    // ============================================
+    // CLASSE PRINCIPAL (PROGRAM)
+    // ============================================
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("========================================");
+            Console.WriteLine("   CÁLCULO DE ÁREA DE RETÂNGULO ");
+            Console.WriteLine("========================================");
+
+            // ============================================
+            //  SOLICITANDO DADOS AO USUÁRIO
+            // ============================================
+
+            Console.Write("\nDigite o valor da BASE do retângulo (cm): ");
+            double baseInformada = double.Parse(Console.ReadLine());
+
+            Console.Write("Digite o valor da ALTURA do retângulo (cm): ");
+            double alturaInformada = double.Parse(Console.ReadLine());
+
+            // ============================================
+            //  CRIANDO O OBJETO RETÂNGULO
+            // ============================================
+        
+            Retangulo meuRetangulo = new Retangulo(baseInformada, alturaInformada);
+
+            Console.WriteLine("\n========================================");
+            Console.WriteLine("    Retângulo criado com sucesso!");
+            Console.WriteLine("========================================");
+
+            // ============================================
+            // EXIBINDO OS DADOS DO RETÂNGULO
+            // ============================================
+            // Chamamos o método que exibe todas as informações
+
+            meuRetangulo.ExibirDados();
+    
+            Console.WriteLine("\nPressione qualquer tecla para sair...");
+            Console.ReadKey();
+        }
+    }
+}

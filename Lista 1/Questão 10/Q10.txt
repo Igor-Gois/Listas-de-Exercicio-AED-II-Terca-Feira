@@ -1,0 +1,13 @@
+Lista de Exercícios I Questão 10
+
+double aporte = 100;
+double juros = 0.01;
+double saldo = 0;
+
+for (int mes = 1; mes <= 12; mes++) // Cálculo do saldo após 12 meses.
+{
+    saldo += aporte;
+    saldo += saldo * juros;
+}
+
+Console.WriteLine(saldo);

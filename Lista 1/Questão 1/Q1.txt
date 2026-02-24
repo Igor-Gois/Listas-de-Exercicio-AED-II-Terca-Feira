@@ -1,0 +1,15 @@
+Lista de Exercícios I Questão 1
+
+double a = 1, b = -3, c = 2;
+double delta = b*b - 4*a*c;
+
+if (delta < 0)
+{
+    Console.WriteLine("Não existem raízes reais.");
+}
+else
+{
+    double r1 = (-b + Math.Sqrt(delta)) / (2*a);
+    double r2 = (-b - Math.Sqrt(delta)) / (2*a);
+    Console.WriteLine($"Raízes: {r1} e {r2}");
+}

@@ -1,0 +1,12 @@
+Lista de Exercícios I Questão 6
+
+int n = 12345;
+int cont = 0;
+
+do // Conta os dígitos dividindo eles por 10.
+{
+    cont++;
+    n /= 10;
+} while (n != 0);
+
+Console.WriteLine(cont);

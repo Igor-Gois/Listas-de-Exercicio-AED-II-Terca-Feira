@@ -1,0 +1,13 @@
+Lista de Exercícios I Questão 4
+
+string nome;
+double preco = 10;
+int qtd = 25;
+double total = preco * qtd;
+
+if (qtd <= 10) { }
+else if (qtd <= 20) total *= 0.9;
+else if (qtd <= 50) total *= 0.8;
+else total *= 0.75;
+
+Console.WriteLine($"Total a pagar: {total}");

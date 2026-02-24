@@ -1,0 +1,144 @@
+Lista de Exercicios III | Nivel Médio - Questão 3
+
+using System;
+
+namespace PessoaMaiorIdade
+{
+    // ============================================
+    //  CLASSE PESSOA
+    // ============================================
+    // Esta classe representa uma pessoa com
+    // nome e idade como caracteristicas 
+    class Pessoa
+    {
+        // ============================================
+        //  PROPRIEDADES DA CLASSE
+        // ============================================
+
+        // Armazena o nome da pessoa
+        public string Nome { get; set; }
+
+        // Armazena a idade da pessoa
+        public int Idade { get; set; }
+
+        // ============================================
+        //  CONSTRUTOR 1: Sem parâmetros
+        // ============================================
+        // Cria uma pessoa com valores padrão:
+        // nome vazio e idade zero
+
+        public Pessoa()
+        {
+            Nome = string.Empty;
+            Idade = 0;
+        }
+
+        // ============================================
+        // CONSTRUTOR 2: Com nome e idade
+        // ============================================
+        // Cria uma pessoa com valores específicos
+        // informados pelo usuário
+
+        public Pessoa(string nome, int idade)
+        {
+            Nome = nome;
+            Idade = idade;
+        }
+
+        // ============================================
+        //  MÉTODO EXIBIR DADOS
+        // ============================================
+       
+        public void ExibirDados()
+        {
+            Console.WriteLine($"  Nome:  {Nome}");
+            Console.WriteLine($"  Idade: {Idade} anos");
+        }
+    }
+
+    // ============================================
+    // CLASSE PRINCIPAL (PROGRAM)
+    // ============================================
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("========================================");
+            Console.WriteLine(" IDENTIFICAR PESSOA MAIS VELHA ");
+            Console.WriteLine("========================================");
+
+            // ============================================
+            //  DECLARAÇÃO DO ARRAY DE PESSOAS
+            // ============================================
+            // Criamos um array para armazenar 3 pessoas
+            Pessoa[] pessoas = new Pessoa[3];
+
+            // ============================================
+            // COLETA DE DADOS DAS 3 PESSOAS
+            // ============================================
+
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"\n--- Pessoa {i + 1} ---");
+
+                Console.Write("Digite o nome: ");
+                string nomeInformado = Console.ReadLine();
+
+                Console.Write("Digite a idade: ");
+                int idadeInformada = int.Parse(Console.ReadLine());
+
+                // Criamos o objeto pessoa usando o construtor
+                pessoas[i] = new Pessoa(nomeInformado, idadeInformada);
+            }
+
+            // ============================================
+            //  IDENTIFICAÇÃO DA PESSOA MAIS VELHA
+            // ============================================
+
+            Console.WriteLine("\n========================================");
+            Console.WriteLine(" DADOS DAS PESSOAS ");
+            Console.WriteLine("========================================");
+
+            // Variável para armazenar o índice da pessoa mais velha
+            int indiceMaiorIdade = 0;
+
+            // Percorremos o array para encontrar a maior idade
+            for (int i = 1; i < 3; i++)
+            {
+                // Se a pessoa atual tiver idade maior que
+                // a pessoa armazenada em indiceMaiorIdade,
+                // atualizamos o índice
+                if (pessoas[i].Idade > pessoas[indiceMaiorIdade].Idade)
+                {
+                    indiceMaiorIdade = i;
+                }
+            }
+
+            // ============================================
+            //  EXIBIÇÃO DOS DADOS
+            // ============================================
+
+            // Exibiçao dos dados de todas as pessoas
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"\n--- Pessoa {i + 1} ---");
+                pessoas[i].ExibirDados();
+            }
+
+            // ============================================
+            //  RESULTADO FINAL
+            // ============================================
+
+            Console.WriteLine("\n========================================");
+            Console.WriteLine(" RESULTADO FINAL ");
+            Console.WriteLine("========================================");
+
+            Console.WriteLine("\nA pessoa com maior idade é:");
+    
+            pessoas[indiceMaiorIdade].ExibirDados();
+
+            Console.WriteLine("\nPressione qualquer tecla para sair...");
+            Console.ReadKey();
+        }
+    }
+}

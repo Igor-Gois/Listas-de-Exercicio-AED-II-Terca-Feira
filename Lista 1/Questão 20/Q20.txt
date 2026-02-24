@@ -1,0 +1,88 @@
+LISTA 1, QUESTÃO 20
+
+public class Contact
+    {
+        public string Name { get; set; }
+        public string Number { get; set; }
+
+        public Contact(string Name, string Number)
+        {
+            this.Name = Name;
+            this.Number = Number;
+        }
+
+        public void ShowContact() // Método para imprimir os dados do contato.
+        {
+            System.Console.WriteLine($"Nome: {Name} - Número de telefone: {Number}");            
+        }
+    }
+
+
+public class Agenda
+    {
+        private List<Contact> contacts = new List<Contact>();
+
+        public void AddContact(Contact contact) // Método para adicionar contato
+        {
+            contacts.Add(contact);
+            System.Console.WriteLine("Contato adicionado.");
+        }
+
+        public void ListContact() // Método para listar contatos
+        {
+            System.Console.WriteLine("--- Lista de Contatos ---");
+
+            if (contacts.Count == 0)
+            {
+                System.Console.WriteLine("Nenhum contato cadastrado.");
+            }
+            else
+            {
+                foreach (Contact c in contacts)
+                {
+                    c.ShowContact();
+                }
+            }
+        }
+    }
+
+
+public class Program
+    {
+        static void Main(string[] args)
+        {
+            Agenda agenda = new Agenda();
+            int option;
+
+            do
+            {
+                System.Console.WriteLine("--- Agenda Telefônica ---");
+                System.Console.WriteLine("1 - Adicionar contato");
+                System.Console.WriteLine("2 - Listar contatos");
+                System.Console.WriteLine("0 - Sair");
+                
+                System.Console.WriteLine();
+                System.Console.Write("Escolha uma opção: ");
+
+                option = int.Parse(Console.ReadLine());
+
+                if (option == 1)
+                {
+                    System.Console.Write("Digite seu nome: ");
+                    string name = Console.ReadLine();
+
+                    System.Console.Write("Digite seu número de telefone: ");
+                    string number = Console.ReadLine();
+
+                    Contact contact = new Contact(name, number);
+                    agenda.AddContact(contact);
+                }
+                else if (option == 2)
+                {
+                    agenda.ListContact();
+                }
+            } while (option != 0);
+
+            System.Console.WriteLine("Fim");
+        }
+    }

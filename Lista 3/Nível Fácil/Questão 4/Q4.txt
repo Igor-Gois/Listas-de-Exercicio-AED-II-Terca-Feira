@@ -1,0 +1,70 @@
+Lista de Exercicios III | Nivel Fácil - Questão 4
+
+        Console.WriteLine("========================================");
+        Console.WriteLine("SEQUÊNCIA DE FIBONACCI");
+        Console.WriteLine("========================================");
+
+        // A sequência de Fibonacci é definida assim:
+        //  O primeiro número é 0
+        //  O segundo número é 1
+        //  Cada número seguinte é a soma dos dois anteriores
+        // Exemplo:
+        // F(1) = 0
+        // F(2) = 1
+        // F(3) = F(2) + F(1) = 1 + 0 = 1
+        // F(4) = F(3) + F(2) = 1 + 1 = 2
+        // F(5) = F(4) + F(3) = 2 + 1 = 3
+        // F(6) = F(5) + F(4) = 3 + 2 = 5
+        // E etc...
+
+        Console.WriteLine("\Nos primeiros 30 números de Fibonacci:");
+       
+
+        // ============================================
+        //  VARIÁVEIS PARA A SEQUÊNCIA
+        // ============================================
+        // Vamos usar três variáveis:
+        // - primeiro: armazena F(n-2)
+        // - segundo: armazena F(n-1)
+        // - atual: armazena F(n) = primeiro + segundo
+
+        int quantidade = 30; // Quantidade de números a exibir
+
+        // Os dois primeiros números da sequência
+        int primeiro = 0;
+        int segundo = 1;
+
+        // ============================================
+        // LOOP PARA EXIBIR A SEQUÊNCIA
+        // ============================================
+
+        // Exibimos o primeiro número (0)
+        Console.WriteLine($"1º número: {primeiro}");
+
+        // Se queremos 30 números, já exibimos 1, faltam 29
+        // Mas como o segundo número é 1, vamos verificar
+        if (quantidade >= 2)
+        {
+            Console.WriteLine($"2º número: {segundo}");
+        }
+
+        // Loop do 3º até o 30º número
+        for (int i = 3; i <= quantidade; i++)
+        {
+            // Calcula o número atual (soma dos dois anteriores)
+            int atual = primeiro + segundo;
+
+            Console.WriteLine($"{i}º número: {atual}");
+
+            // Atualiza as variáveis para a próxima iteração
+            primeiro = segundo;
+            segundo = atual;
+        }
+
+        Console.WriteLine($"\n Total de números exibidos: {quantidade}");
+
+        // Mantém a janela aberta até o usuário pressionar uma tecla
+        Console.WriteLine("\nPressione qualquer tecla para sair...");
+        Console.ReadKey();
+    }
+}

@@ -1,0 +1,80 @@
+LISTA 1, QUESTÃO 21
+
+public class Book
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string Author { get; set; }
+
+        public Book(int Id, string Title, string Author)
+        {
+            this.Id = Id;
+            this.Title = Title;
+            this.Author = Author;
+        }
+    }
+
+public class People
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+
+        public People(int Id, string Name)
+        {
+            this.Id = Id;
+            this.Name = Name;
+        }
+    }
+
+public class Loan
+    {
+        public Book Book { get; set; } 
+        public People People { get; set; }  
+        public DateTime dateLoan { get; private set; }
+        public DateTime dateReturn { get; private set; }
+
+        public Loan(Book Book, People People) // Construtor.
+        {
+            this.Book = Book;
+            this.People = People;
+        } 
+
+        public void makeLoan() // Método para avaliar se o livro foi emprestado ou não.
+        {
+            if (dateLoan == DateTime.MinValue)
+            {
+                dateLoan = DateTime.Now;
+                System.Console.WriteLine($"Livro: {Book.Title}, emprestado para {People.Name} em {dateLoan}");
+            } else
+            {
+                System.Console.WriteLine("Este livro foi devolvido.");
+            }
+        }
+
+        public void returnBook() // Método para avaliar se o livro foi devolvido
+        {
+            if (dateReturn == null)
+            {
+                dateReturn = DateTime.Now;
+                System.Console.WriteLine($"Livro: {Book.Title} devolvido em {dateReturn}");
+            } else
+            {
+                System.Console.WriteLine("Este livro não está disponível.");
+            }
+        }
+    }
+
+public class Program
+    {
+        static void Main(string[] args)
+        {
+            Book book = new Book(1, "Pequeno Príncipe", "Diário de um banana");
+            People people = new People(1, "Anker");
+
+            Loan loan = new Loan(book, people);
+
+            loan.makeLoan();
+            System.Console.WriteLine();
+            loan.returnBook();
+        }  
+    }

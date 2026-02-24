@@ -1,0 +1,528 @@
+Lista de Exercicios III | Nivel Dificil - Questão 2
+
+using System;
+using System.Text;  // Necessário para StringBuilder
+
+namespace SistemaBancario
+{
+    // =====================================================================
+    // PARTE 1: CLASSE CONTA BÁSICA
+    // =====================================================================
+    // Esta classe representa uma conta bancária simples
+    // com informações do titular
+    class Conta
+    {
+        // -----------------------------------------
+        // Campos privados
+        // -----------------------------------------
+        private string nomeCliente;
+        private string numeroConta;
+        private double saldo;
+
+        // -----------------------------------------
+        // Construtor
+        // -----------------------------------------
+        public Conta(string nome, string numero, double saldoInicial)
+        {
+            nomeCliente = nome;
+            numeroConta = numero;
+            saldo = saldoInicial;
+        }
+
+        // -----------------------------------------
+        // Métodos de acesso (Getters)
+        // -----------------------------------------
+
+        // Retorna o saldo atual da conta
+        public double ObterSaldo()
+        {
+            return saldo;
+        }
+
+        // Retorna o número da conta
+        public string ObterNumero()
+        {
+            return numeroConta;
+        }
+
+        // Retorna o nome do titular da conta
+        public string ObterNomeCliente()
+        {
+            return nomeCliente;
+        }
+
+        // -----------------------------------------
+        //  Método para realizar depósito
+        // -----------------------------------------
+        public bool Depositar(double valor)
+        {
+            // Verifica se o valor é positivo
+            if (valor > 0)
+            {
+                saldo += valor;
+                Console.WriteLine($" Depósito de R$ {valor:F2} realizado com sucesso!");
+                return true;
+            }
+            else
+            {
+                Console.WriteLine("  Valor de depósito inválido!");
+                return false;
+            }
+        }
+
+        // -----------------------------------------
+        //  Método para realizar saque
+        // -----------------------------------------
+        public bool Sacar(double valor)
+        {
+            // Verifica se o valor é positivo
+            if (valor <= 0)
+            {
+                Console.WriteLine("  Valor de saque inválido!");
+                return false;
+            }
+
+            // Verifica se há saldo suficiente
+            if (valor > saldo)
+            {
+                Console.WriteLine($"  Saldo insuficiente! Saldo atual: R$ {saldo:F2}");
+                return false;
+            }
+
+            // Realiza o saque
+            saldo -= valor;
+            Console.WriteLine($"  Saque de R$ {valor:F2} realizado com sucesso!");
+            return true;
+        }
+
+        // -----------------------------------------
+        // Método para exibir informações da conta
+        // -----------------------------------------
+        public void ExibirInformacoes()
+        {
+           
+            Console.WriteLine(" INFORMAÇÕES DA CONTA ");         
+            Console.WriteLine($"  │ Titular:    {nomeCliente,-21} │");
+            Console.WriteLine($"  │ Número:     {numeroConta,-21} │");
+            Console.WriteLine($"  │ Saldo:      R$ {saldo,-17:F2} │");
+        }
+    }
+
+    // =====================================================================
+    //  PARTE 2: CLASSE EXTRATO
+    // =====================================================================
+    // Esta classe representa uma movimentação na conta
+    // com data e valor (positivo = depósito, negativo = saque)
+    class Extrato
+    {
+        // -----------------------------------------
+        //  Campos
+        // -----------------------------------------
+        private DateTime dataMovimentacao;
+        private double valor;
+
+        // -----------------------------------------
+        //  Construtor
+        // -----------------------------------------
+        public Extrato(double valorMovimentacao)
+        {
+            dataMovimentacao = DateTime.Now;  // Data e hora atual
+            valor = valorMovimentacao;
+        }
+
+        // -----------------------------------------
+        //  Métodos de acesso
+        // -----------------------------------------
+        public DateTime ObterData()
+        {
+            return dataMovimentacao;
+        }
+
+        public double ObterValor()
+        {
+            return valor;
+        }
+
+        // -----------------------------------------
+        //  Método para exibir o extrato
+        // -----------------------------------------
+        public void Exibir()
+        {
+            string tipo = valor >= 0 ? "DEPÓSITO" : "SAQUE   ";
+            string sinal = valor >= 0 ? "+" : "";
+            
+            Console.WriteLine($"  │ {dataMovimentacao:dd/MM/yyyy HH:mm:ss} │ {tipo} │ {sinal}R$ {valor:F2} │");
+        }
+    }
+
+    // =====================================================================
+    //  PARTE 2 (cont): CLASE CONTA COM EXTRATO
+    // =====================================================================
+ 
+    class ContaComExtrato : Conta
+    {
+        // -----------------------------------------
+        //  Campos adicionais
+        // -----------------------------------------
+        private Extrato[] historico;      // Vetor de 1000 posições
+        private int quantidadeMovimentacoes; // Contador de movimentações
+
+        // -----------------------------------------
+        //  Construtor
+        // -----------------------------------------
+        public ContaComExtrato(string nome, string numero, double saldoInicial) 
+            : base(nome, numero, saldoInicial)
+        {
+            // Inicializa o vetor com 1000 posições
+            historico = new Extrato[1000];
+            quantidadeMovimentacoes = 0;
+        }
+
+        // ----------------------------------------
+        //  Método depositar com registro de extrato
+        // ----------------------------------------
+        public new bool Depositar(double valor)
+        {
+            bool sucesso = base.Depositar(valor);
+
+            if (sucesso)
+            {
+                // Cria o extrato com valor positivo
+                Extrato registro = new Extrato(valor);
+                
+                // Armazena no vetor se houver espaço
+                if (quantidadeMovimentacoes < 1000)
+                {
+                    historico[quantidadeMovimentacoes] = registro;
+                    quantidadeMovimentacoes++;
+                }
+                else
+                {
+                    Console.WriteLine(" Limite de extrato atingido!");
+                }
+            }
+
+            return sucesso;
+        }
+
+        // -----------------------------------------
+        //  Método sacar com registro de extrat
+        // -----------------------------------------
+        public new bool Sacar(double valor)
+        {
+            bool sucesso = base.Sacar(valor);
+
+            if (sucesso)
+            {
+                // Cria o extrato com valor negativo (representando saída)
+                Extrato registro = new Extrato(-valor);
+                
+                // Armazena no vetor se houver espaço
+                if (quantidadeMovimentacoes < 1000)
+                {
+                    historico[quantidadeMovimentacoes] = registro;
+                    quantidadeMovimentacoes++;
+                }
+                else
+                {
+                    Console.WriteLine(" Limite de extrato atingido!");
+                }
+            }
+
+            return sucesso;
+        }
+
+        // -----------------------------------------
+        // Método para exibir o extrato completo
+        // -----------------------------------------
+        public void ExibirExtrato()
+        {
+      
+            Console.WriteLine(" EXTRATO ");
+            Console.WriteLine("│ Data:            │ Tipo:    │ Valor:        │");
+
+
+            if (quantidadeMovimentacoes == 0)
+            {
+                Console.WriteLine("  │              NENHUMA MOVIMENTAÇÃO            │");
+            }
+            else
+            {
+                for (int i = 0; i < quantidadeMovimentacoes; i++)
+                {
+                    historico[i].Exibir();
+                }
+            }
+
+        }
+
+        // -----------------------------------------
+        //  Método para obter quantidade de movimentações
+        // -----------------------------------------
+        public int ObterQuantidadeMovimentacoes()
+        {
+            return quantidadeMovimentacoes;
+        }
+    }
+
+    // =====================================================================
+    // PARTE 3: CLASSE CARTÃO
+    // =====================================================================
+    // Esta classe representa um cartão de crédito/débito
+    class Cartao
+    {
+        // -----------------------------------------
+        //  Campos
+        // -----------------------------------------
+        private string numeroCartao;
+        private DateTime validade;
+
+        // -----------------------------------------
+        // Construtor
+        // -----------------------------------------
+        public Cartao(string numero, DateTime dataValidade)
+        {
+            numeroCartao = numero;
+            validade = dataValidade;
+        }
+
+        // -----------------------------------------
+        // Métodos de acesso
+        // -----------------------------------------
+        public string ObterNumero()
+        {
+            return numeroCartao;
+        }
+
+        public DateTime ObterValidade()
+        {
+            return validade;
+        }
+
+        // -----------------------------------------
+        // Método para verificar se o cartão está válido
+        // -----------------------------------------
+        public bool EstaValido()
+        {
+            return validade > DateTime.Now;
+        }
+
+        // -----------------------------------------
+        // Método para exibir informações do cartão
+        // -----------------------------------------
+        public void Exibir()
+        {
+            Console.WriteLine($"    Número do cartão: {numeroCartao}");
+            Console.WriteLine($"    Validade: {validade:MM/yyyy}");
+            Console.WriteLine($"    Status: {(EstaValido() ? "VÁLIDO ✅" : "EXPIRADO ❌")}");
+        }
+    }
+
+    // =====================================================================
+    // PARTE 3 (cont): CLASSE CONTA COM CARTÃO
+    // =====================================================================
+    // Versão final da conta com extrato e cartão
+    class ContaComCartao : ContaComExtrato
+    {
+        // -----------------------------------------
+        // Campo adicional
+        // -----------------------------------------
+        private Cartao cartao;
+
+        // -----------------------------------------
+        // Construtor
+        // -----------------------------------------
+        public ContaComCartao(string nome, string numero, double saldoInicial) 
+            : base(nome, numero, saldoInicial)
+        {
+            cartao = null;  // Inicialmente sem cartão
+        }
+
+        // -----------------------------------------
+        // Método para associar um cartão à conta
+        // -----------------------------------------
+        public void AdicionarCartao(string numero, DateTime validade)
+        {
+            cartao = new Cartao(numero, validade);
+            Console.WriteLine(" artão associado à conta com sucesso!");
+        }
+
+        // -----------------------------------------
+        // Método para obter o cartão
+        // -----------------------------------------
+        public Cartao ObterCartao()
+        {
+            return cartao;
+        }
+
+        // -----------------------------------------
+        // Método para verificar se tem cartão
+        // -----------------------------------------
+        public bool TemCartao()
+        {
+            return cartao != null;
+        }
+
+        // -----------------------------------------
+        // Método para realizar saque com cartão
+        // -----------------------------------------
+        public bool SacarComCartao(string numeroInformado, DateTime validadeInformada, double valor)
+        {
+            // Verifica se a conta tem cartão
+            if (!TemCartao())
+            {
+                Console.WriteLine(" Esta conta não possui cartão cadastrado!");
+                return false;
+            }
+
+            // Verifica se o número do cartão confere
+            if (cartao.ObterNumero() != numeroInformado)
+            {
+                Console.WriteLine(" Número do cartão incorreto!");
+                return false;
+            }
+
+            // Verifica se a validade confere
+            if (cartao.ObterValidade().ToString("MM/yyyy") != validadeInformada.ToString("MM/yyyy"))
+            {
+                Console.WriteLine(" Validade do cartão incorreta!");
+                return false;
+            }
+
+            // Verifica se o cartão está válido
+            if (!cartao.EstaValido())
+            {
+                Console.WriteLine(" O cartão está expirado!");
+                return false;
+            }
+
+            // Se tudo OK, realiza o saque
+            Console.WriteLine(" Cartão validado com sucesso!");
+            return Sacar(valor);
+        }
+
+        // -----------------------------------------
+        // Método para exibir informações completas
+        // -----------------------------------------
+        public new void ExibirInformacoes()
+        {
+            base.ExibirInformacoes();
+
+            if (TemCartao())
+            {
+                Console.WriteLine("\n  Cartão vinculado:");
+                cartao.Exibir();
+            }
+            else
+            {
+                Console.WriteLine("\n  Nenhum cartão vinculado a esta conta.");
+            }
+        }
+    }
+
+    // =====================================================================
+    // CLASSE PRINCIPAL - TESTE DO SISTEMA
+    // =====================================================================
+    class ProgramaTeste
+    {
+        static void Main(string[] args)
+        {
+            // =========================================================
+            // PARTE 1: TESTE DA CONTA BÁSICA
+            // =========================================================
+            Console.WriteLine("  PARTE 1: CONTA BÁSICA");
+
+            // Criando 3 contas
+            Conta conta1 = new Conta("João Silva", "001", 1000.00);
+            Conta conta2 = new Conta("Maria Santos", "002", 2500.00);
+            Conta conta3 = new Conta("Pedro Oliveira", "003", 500.00);
+
+            // Realizando operações na conta 1
+            Console.WriteLine("--- Operações na Conta 1 (João Silva) ---");
+            conta1.ExibirInformacoes();
+            conta1.Depositar(500.00);
+            conta1.Sacar(200.00);
+            conta1.ExibirInformacoes();
+
+            // Realizando operações na conta 2
+            Console.WriteLine("\n--- Operações na Conta 2 (Maria Santos) ---");
+            conta2.ExibirInformacoes();
+            conta2.Depositar(100.00);
+            conta2.Sacar(3000.00); // Tentativa de saldo insuficiente
+            conta2.ExibirInformacoes();
+
+            // Realizando operações na conta 3
+            Console.WriteLine("\n--- Operações na Conta 3 (Pedro Oliveira) ---");
+            conta3.ExibirInformacoes();
+            conta3.Sacar(100.00);
+            conta3.Depositar(50.00);
+            conta3.ExibirInformacoes();
+
+            // Relatório final
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine(" RELATÓRIO FINAL - CONTAS BÁSICAS ");
+            Console.WriteLine("═══════════════════════════════════════════════\n");
+
+            conta1.ExibirInformacoes();
+            conta2.ExibirInformacoes();
+            conta3.ExibirInformacoes();
+
+            // =========================================================
+            // PARTE 2: TESTE DA CONTA COM EXTRATO
+            // =========================================================
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  PARTE 2: CONTA COM EXTRATO ");
+            Console.WriteLine("═══════════════════════════════════════════════\n");
+
+            // Criando 3 contas com extrato
+            ContaComExtrato contaExtrato1 = new ContaComExtrato("Ana Costa", "101", 1500.00);
+            ContaComExtrato contaExtrato2 = new ContaComExtrato("Bruno Lima", "102", 3000.00);
+            ContaComExtrato contaExtrato3 = new ContaComExtrato("Carlos Souza", "103", 800.00);
+
+            // Operações na conta 1
+            Console.WriteLine("--- Conta 1: Ana Costa ---");
+            contaExtrato1.Depositar(200.00);
+            contaExtrato1.Sacar(150.00);
+            contaExtrato1.Depositar(50.00);
+
+            // Operações na conta 2
+            Console.WriteLine("\n--- Conta 2: Bruno Lima ---");
+            contaExtrato2.Sacar(500.00);
+            contaExtrato2.Depositar(1000.00);
+            contaExtrato2.Sacar(200.00);
+
+            // Operações na conta 3
+            Console.WriteLine("\n--- Conta 3: Carlos Souza ---");
+            contaExtrato3.Depositar(300.00);
+            contaExtrato3.Depositar(100.00);
+            contaExtrato3.Sacar(50.00);
+
+            // Relatório com extrato
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine(" RELATÓRIO FINAL - CONTAS COM EXTRATO ");
+            Console.WriteLine("═══════════════════════════════════════════════\n");
+
+            Console.WriteLine("--- CONTA 1: Ana Costa ---");
+            contaExtrato1.ExibirInformacoes();
+            contaExtrato1.ExibirExtrato();
+
+            Console.WriteLine("\n--- CONTA 2: Bruno Lima ---");
+            contaExtrato2.ExibirInformacoes();
+            contaExtrato2.ExibirExtrato();
+
+            Console.WriteLine("\n--- CONTA 3: Carlos Souza ---");
+            contaExtrato3.ExibirInformacoes();
+            contaExtrato3.ExibirExtrato();
+
+            // =========================================================
+            // PARTE 3: TESTE DA CONTA COM CARTÃO
+            // =========================================================
+            Console.WriteLine("\n═══════════════════════════════════════════════");
+            Console.WriteLine("  PARTE 3: CONTA COM CARTÃO ");
+            Console.WriteLine("═══════════════════════════════════════════════\n");
+
+           Console.WriteLine("Pressione qualquer tecla para sair...");
+            Console.ReadKey();
+        }
+    }
+}

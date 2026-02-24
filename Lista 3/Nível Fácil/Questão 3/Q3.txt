@@ -1,0 +1,45 @@
+Lista de Exercicios III | Nivel Fácil - Questão 3
+
+        Console.WriteLine("========================================");
+        Console.WriteLine("TRIÂNGULO DE ASTERISCOS");
+        Console.WriteLine("========================================");
+
+               
+        // Exemplo:
+        // Linha 1 → 1 asterisco (*)
+        // Linha 2 → 2 asteriscos (**)
+        // Linha 3 → 3 asteriscos (***)
+        // Linha 4 → 4 asteriscos (****)
+
+        Console.WriteLine("\nTriângulo de asteriscos:");
+        
+
+        // ============================================
+        // LOOP EXTERNO - Controla as linhas
+        // ============================================
+
+        // Vamos de 1 até 4 (número de linhas do triângulo)
+        for (int linha = 1; linha <= 4; linha++)
+        {
+            // ============================================
+            // LOOP INTERNO - Controla os asteriscos
+            // ============================================
+
+            // A quantidade de asteriscos é igual ao número da linha atual
+            for (int asterisco = 1; asterisco <= linha; asterisco++)
+            {
+                // Imprime um asterisco sem quebra de linha
+                Console.Write("*");
+            }
+
+            // Após completar a linha, pula para a próxima linha
+            Console.WriteLine();
+        }
+        
+        Console.WriteLine("   ✅ Programa executado com sucesso!");
+    
+        // Mantém a janela aberta até o usuário pressionar uma tecla
+        Console.WriteLine("\nPressione qualquer tecla para sair...");
+        Console.ReadKey();
+    }
+}

@@ -1,0 +1,8 @@
+Lista de Exercícios I Questão 5
+
+for (int i = 1; i <= 10; i++) // Laço externo para os números de 1 a 10.
+{
+    for (int j = 1; j <= 10; j++) // Laço interno para multiplicação.
+        Console.WriteLine($"{i} x {j} = {i*j}");
+    Console.WriteLine();
+}

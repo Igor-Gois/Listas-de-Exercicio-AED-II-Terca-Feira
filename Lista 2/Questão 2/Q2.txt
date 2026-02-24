@@ -1,0 +1,107 @@
+LISTA 2, QUESTÃO 2
+
+public class CelestialBody
+    {
+        private double Mass;
+        private double Density;
+        private double positionX;
+        private double positionY;
+
+        public CelestialBody(double Mass, double Density, double positionX, double positionY)
+        {
+            this.Mass = Mass;
+            this.Density = Density;
+            this.positionX = positionX;
+            this.positionY = positionY;
+        }
+
+        // Propriedade para leitura.
+        public double Massa => Mass; // Massa retorna massa (operador lambda).
+        public double Densidade => Density; // Densidade retorna densidade (operador lambda).
+        public double PosicaoX => positionX; // PosiçãoX retorna posiçãoX (operador lambda).
+        public double PosicaoY => positionY; // PosiçãoY retorna PosiçãoY (operador lambda).
+
+        public double CalculateRay() // Método para calcular o raio através da massa e densidade.
+        {
+            // Volume = massa / densidade.
+            double volume = Mass / Density;
+
+            // Raio da esfera: r = (3V / 4π)^(1/3).
+            return Math.Pow((3 * volume) / (4 * Math.PI), 1.0 / 3.0);
+        }
+
+        // Calcula a distância entre 2 corpos.
+        public double distanceOnXAxis(CelestialBody other) 
+        {
+            return Math.Abs(this.positionX - other.positionX);
+        }
+    }
+
+public class Program { 
+    public static void Main(string[] args)
+    {
+        List<CelestialBody> body = new List<CelestialBody>();
+
+        for (int i = 0; i < 10; i++) // Executa 10 vezes.
+        {
+            Console.WriteLine($"\nCorpo Celeste {i + 1}");
+
+            Console.Write("Massa: ");
+            double mass = double.Parse(Console.ReadLine());
+
+            Console.Write("Densidade: ");
+            double density = double.Parse(Console.ReadLine());
+
+            Console.Write("Posição X: ");
+            double positionX = double.Parse(Console.ReadLine());
+
+            Console.Write("Posição Y: ");
+            double positionY = double.Parse(Console.ReadLine());
+
+            body.Add(new CelestialBody(mass, density, positionX, positionY));
+        }
+
+        CelestialBody greaterMass = body[0];
+        CelestialBody greaterRay = body[0];
+
+        for (int i = 1; i < body.Count; i++)
+        {
+            if (body[i].Massa > greaterMass.Massa) // Comparação da massa.
+                greaterMass = body[i];
+
+            if (body[i].CalculateRay() > greaterRay.CalculateRay()) // Comparação do raio.
+                greaterRay = body[i];
+        }
+
+        CelestialBody bodyA = null;
+        CelestialBody bodyB = null;
+        double greaterDistance = 0;
+
+        // Evita encontrar o mesmo par duas vezes
+        for (int i = 0; i < body.Count; i++)
+        {
+            for (int j = i + 1; j < body.Count; j++)
+            {
+                double distance = body[i].distanceOnXAxis(body[j]); // Calcula distância absoluta no eixo x.
+
+                if (distance > greaterDistance) // Se for maior, salva a distância e os corpos.
+                {
+                    greaterDistance = distance;
+                    bodyA = body[i];
+                    bodyB = body[j];
+                }
+            }
+        }
+
+        // Saída
+        Console.WriteLine("\n=== RESULTADOS ===");
+
+        Console.WriteLine($"Maior massa: {greaterMass.Massa}");
+        Console.WriteLine($"Maior raio: {greaterRay.CalculateRay().ToString("F2", CultureInfo.InvariantCulture)}");
+
+        Console.WriteLine("Corpos mais distantes no eixo X:");
+        Console.WriteLine($"Posição X do corpo A: {bodyA.PosicaoX}");
+        Console.WriteLine($"Posição X do corpo B: {bodyB.PosicaoX}");
+        Console.WriteLine($"Distância: {greaterDistance}");
+    }
+  }

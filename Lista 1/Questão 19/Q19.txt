@@ -1,0 +1,105 @@
+LISTA 1, QUESTÃO 19
+
+public class Product
+   {
+     	public string Name { get; set; }
+        public double Price { get; set; }
+        public int quantityStock { get; set; }
+
+        public Product(string Name, double Price, int quantityStock)
+        {
+            this.Name = Name;
+            this.Price = Price;
+            this.quantityStock = quantityStock;
+        }
+    }
+
+
+public enum PaymentMethod // Enum usado para evitar erros de digitação
+    {
+        Money,
+        Check,
+        Card
+    }
+
+
+public class ItemOrder // Representa um item dentro do pedido. 
+    {
+        public Product Product { get; set; }
+        public int Quantity { get; set; }
+
+        public ItemOrder(Product Product, int Quantity)
+        {
+            this.Product = Product;
+            this.Quantity = Quantity;
+        }
+
+        public double Calculate() // Calcula o preço do item.
+        {
+            return Product.Price * Quantity;
+        }
+    }
+
+
+public class Order
+    {
+        public List<ItemOrder> Items { get; set; }  // Lista dos itens.
+        public PaymentMethod Payment { get; set; } // Forma de pagamento.
+
+        public Order(PaymentMethod Payment)
+        {
+            Items = new List<ItemOrder>();
+            this.Payment = Payment;
+        }
+
+        public void AddItem(ItemOrder item)
+        {
+            Items.Add(item);
+        }
+
+        public double CalculateTotal()
+        {
+            double total = 0; 
+
+            foreach (ItemOrder item in Items) // Passa por cada item do pedido.
+            {
+                total += item.Calculate(); // Soma o subtotal de cada item (método "Calculate").
+            }
+
+            return total; // Retorna o valor total.
+        }
+    }
+
+
+public class Program
+    {
+        static void Main(string[] args)
+        {
+            // Exemplo de produtos do mercado.
+            Product beaf = new Product("Beaf", 35.0, 20);
+            Product potato = new Product("Potato", 4.0, 30);
+
+            // Criação dos itens do pedido.
+            ItemOrder item1 = new ItemOrder(beaf, 5); // (produto, quantidade).
+            ItemOrder item2 = new ItemOrder(potato, 8); // (produto, quantidade).
+
+            // Definição da forma de pagamento
+            Order order = new Order(PaymentMethod.Card);
+
+            // Adicionando os itens na lista de pedidos.
+            order.AddItem(item1);
+            order.AddItem(item2);
+
+            // Informações do pedido.
+            System.Console.WriteLine("-- PEDIDOS --");
+
+            foreach (ItemOrder item in order.Items)
+            {
+                System.Console.WriteLine(item.Product.Name + " - Quantidade: " + item.Quantity + " - Subtotal: R$ " + item.Calculate());
+            }
+
+            // Impressão da soma total e forma de pagamento
+            System.Console.WriteLine($"Total do pedido: R$ {order.CalculateTotal().ToString("F2", CultureInfo.InvariantCulture)}");
+            System.Console.WriteLine($"Forma de pagamento: {order.Payment}");
+        }
+    }

@@ -1,0 +1,56 @@
+Lista de Exercicios III | Nivel Fácil - Questão 1
+
+using System;
+
+namespace ExibirNome100Vezes
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            
+            // SOLICITANDO O NOME AO USUÁRIO
+           
+            
+            Console.WriteLine("========================================");
+            Console.WriteLine("EXIBIR NOME 100 VEZES NA TELA");
+            Console.WriteLine("========================================");
+            
+
+            // Pedimos ao usuário que digite o nome desejado
+            Console.Write("Por favor, digite o seu nome: ");
+            
+            // Lemos o nome digitado pelo usuário e armazenamos na variável 'nome'
+            string nome = Console.ReadLine();
+
+            
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine($"Agora vou exibir o nome '{nome}' 100 vezes:");
+            Console.WriteLine("----------------------------------------");
+           
+
+            // ============================================
+            // LOOP PARA EXIBIR O NOME 100 VEZES
+            // ============================================
+
+            // Usamos um loop 'for' que vai de 1 até 100
+            // - inicialização: i = 1 (começamos no 1)
+            // - condição: i <= 100 (enquanto for menor ou igual a 100)
+            // - incremento: i++ (aumenta 1 em cada repetição)
+            for (int i = 1; i <= 100; i++)
+            {
+                // Exibimos o número da iteração seguido do nome
+                Console.WriteLine($"{i:000}) {nome}");
+            }
+
+            Console.WriteLine(); // Linha em branco para espaçamento
+            Console.WriteLine("========================================");
+            Console.WriteLine("    Processo concluído com sucesso!");
+            Console.WriteLine("========================================");
+
+            // Mantém a janela aberta até o usuário pressionar uma tecla
+            Console.WriteLine("\nPressione qualquer tecla para sair...");
+            Console.ReadKey();
+        }
+    }
+}

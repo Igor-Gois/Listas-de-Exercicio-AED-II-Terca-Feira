@@ -1,0 +1,456 @@
+Lista de Exercicios III | Nivel Dificil - Questão 1
+
+using System;
+
+namespace SistemaLampada
+{
+    // =====================================================================
+    // EXERCÍCIO 1: CLASSE LÂMPADA BÁSICA
+    // =====================================================================
+    // Esta classe representa uma lâmpada simples
+    // com capacidade de ser ligada e desligada
+   
+    class Lampada
+    {
+        // -----------------------------------------
+        //  Campos privados
+        // -----------------------------------------
+        private bool estaLigada;
+
+        // -----------------------------------------
+        // Construtor
+        // -----------------------------------------
+        public Lampada()
+        {
+            // Inicialmente a lâmpada está desligada
+            estaLigada = false;
+        }
+
+        // -----------------------------------------
+        // Métodos de acesso
+        // -----------------------------------------
+        
+        // Retorna se a lâmpada está ligada
+        public bool GetEstaLigada()
+        {
+            return estaLigada;
+        }
+
+        // Define o estado da lâmpada
+        public void SetEstaLigada(bool estado)
+        {
+            estaLigada = estado;
+        }
+
+        // -----------------------------------------
+        // Métodos de operação
+        // -----------------------------------------
+
+        // Liga a lâmpada
+        public void Ligar()
+        {
+            estaLigada = true;
+        }
+
+        // Desliga a lâmpada
+        public void Desligar()
+        {
+            estaLigada = false;
+        }
+
+        // -----------------------------------------
+        //  Método para exibir estado
+        // -----------------------------------------
+        public void ExibirEstado()
+        {
+            string estado = estaLigada ? "LIGADA" : "DESLIGADA";
+            Console.WriteLine($"  Estado da lâmpada: {estado}");
+        }
+    }
+
+    // =====================================================================
+    //  EXERCÍCIO 2: CLASSE LÂMPADA COM POTÊNCIA E VOLTAGEM
+    // =====================================================================
+    // Esta classe estende a lampada basica adicionando
+    // informações de potência e voltagem
+    // Permite tanto leitura quanto alteração desses valores
+    class LampadaPotenciaVoltagem
+    {
+        // -----------------------------------------
+        // Campos privados
+        // -----------------------------------------
+        private bool estaLigada;
+        private int potencia;      // Em Watts (W)
+        private int voltagem;     // Em Volts (V)
+
+        // -----------------------------------------
+        // Construtor com parâmetros
+        // -----------------------------------------
+        public LampadaPotenciaVoltagem(int potenciaWatts, int volts)
+        {
+            estaLigada = false;
+            potencia = potenciaWatts;
+            voltagem = volts;
+        }
+
+        // -----------------------------------------
+        // Métodos de acesso - Estado
+        // -----------------------------------------
+        public bool GetEstaLigada()
+        {
+            return estaLigada;
+        }
+
+        public void SetEstaLigada(bool estado)
+        {
+            estaLigada = estado;
+        }
+
+        // -----------------------------------------
+        //  Métodos de acesso - Potência
+        // -----------------------------------------
+        
+        // Retorna a potência da lâmpada
+        public int GetPotencia()
+        {
+            return potencia;
+        }
+
+        // Permite alterar a potência
+        public void SetPotencia(int novaPotencia)
+        {
+            if (novaPotencia > 0)
+            {
+                potencia = novaPotencia;
+            }
+            else
+            {
+                Console.WriteLine(" Potência inválida! Deve ser maior que 0.");
+            }
+        }
+
+        // -----------------------------------------
+        //  Métodos de acesso - Voltagem
+        // -----------------------------------------
+        
+        // Retorna a voltagem da lâmpada
+        public int GetVoltagem()
+        {
+            return voltagem;
+        }
+
+        // Permite alterar a voltagem
+        public void SetVoltagem(int novaVoltagem)
+        {
+            if (novaVoltagem > 0)
+            {
+                voltagem = novaVoltagem;
+            }
+            else
+            {
+                Console.WriteLine(" Voltagem inválida! Deve ser maior que 0.");
+            }
+        }
+
+        // -----------------------------------------
+        //  Métodos de operação
+        // -----------------------------------------
+
+        // Liga a lâmpada
+        public void Ligar()
+        {
+            estaLigada = true;
+        }
+
+        // Desliga a lâmpada
+        public void Desligar()
+        {
+            estaLigada = false;
+        }
+
+        // -----------------------------------------
+        // Método para exibir todas as informações
+        // -----------------------------------------
+        public void ExibirInformacoes()
+        {
+            string estado = estaLigada ? "LIGADA " : "DESLIGADA ";
+            
+            Console.WriteLine(" INFORMAÇÕES DA LÂMPADA ");
+       
+            Console.WriteLine($"  │ Estado:    {estado,-13} │");
+            Console.WriteLine($"  │ Potência:  {potencia} W              │");
+            Console.WriteLine($"  │ Voltagem:  {voltagem} V              │");
+        }
+    }
+
+    // =====================================================================
+    //  EXERCÍCIO 4: CLASSE LÂMPADA COM RISCO DE QUEIMAR
+    // =====================================================================
+    // Esta classe adiciona o risco de 15% de queimar
+    // ao ser ligada, usando a classe Random
+    class LampadaComQueima
+    {
+        // -----------------------------------------
+        //  Campos privados
+        // -----------------------------------------
+        private bool estaLigada;
+        private bool estaQueimada;
+        private int potencia;
+        private int voltagem;
+
+        // Objeto para gerar números aleatórios
+        private Random geradorRandom = new Random();
+
+        // -----------------------------------------
+        // Constante com a chance de queimar (15%)
+        // -----------------------------------------
+        private const double CHANCE_QUEIMAR = 0.15;
+
+        // -----------------------------------------
+        //  Construtor
+        // -----------------------------------------
+        public LampadaComQueima(int potenciaWatts, int volts)
+        {
+            estaLigada = false;
+            estaQueimada = false;
+            potencia = potenciaWatts;
+            voltagem = volts;
+        }
+
+        // -----------------------------------------
+        //  Métodos de acesso
+        // -----------------------------------------
+        public bool GetEstaLigada()
+        {
+            return estaLigada;
+        }
+
+        public bool GetEstaQueimada()
+        {
+            return estaQueimada;
+        }
+
+        public void SetEstaLigada(bool estado)
+        {
+            estaLigada = estado;
+        }
+
+        public int GetPotencia()
+        {
+            return potencia;
+        }
+
+        public void SetPotencia(int novaPotencia)
+        {
+            if (novaPotencia > 0)
+            {
+                potencia = novaPotencia;
+            }
+        }
+
+        public int GetVoltagem()
+        {
+            return voltagem;
+        }
+
+        public void SetVoltagem(int novaVoltagem)
+        {
+            if (novaVoltagem > 0)
+            {
+                voltagem = novaVoltagem;
+            }
+        }
+
+        // -----------------------------------------
+        //  Metodopara ligar com risco de queima
+        // -----------------------------------------
+        public void Ligar()
+        {
+            // Se já estiver queimada, não pode ligar
+            if (estaQueimada)
+            {
+                Console.WriteLine(" A lâmpada está QUEIMADA e não pode ser ligada!");
+                estaLigada = false;
+                return;
+            }
+
+            // Gera um número aleatório entre 0 e 1
+            // Se for menor que 0.15 (15%), a lâmpada queima
+            double numeroAleatorio = geradorRandom.NextDouble();
+
+            if (numeroAleatorio < CHANCE_QUEIMAR)
+            {
+                // Lâmpada queimou! 
+                estaQueimada = true;
+                estaLigada = false;
+                Console.WriteLine(" BUUMM! A lâmpada queimou ao ser ligada!");
+                Console.WriteLine($"     (Chance: {CHANCE_QUEIMAR * 100}% | Sorteado: {numeroAleatorio:P1})");
+            }
+            else
+            {
+                // Lâmpada ligou normalmente! 
+                estaLigada = true;
+                Console.WriteLine(" Lâmpada ligada com sucesso!");
+                Console.WriteLine($"     (Chance: {CHANCE_QUEIMAR * 100}% | Sorteado: {numeroAleatorio:P1})");
+            }
+        }
+
+        // -----------------------------------------
+        //  Método para desligar
+        // -----------------------------------------
+        public void Desligar()
+        {
+            estaLigada = false;
+        }
+
+        // -----------------------------------------
+        // Método para trocar a lâmpada (consertar)
+        // -----------------------------------------
+        public void Trocar()
+        {
+            estaQueimada = false;
+            estaLigada = false;
+            Console.WriteLine(" Lâmpada trocada! Agora está funcionando novamente.");
+        }
+
+        // -----------------------------------------
+        //  Método para exibir informações completas
+        // -----------------------------------------
+        public void ExibirInformacoes()
+        {
+            string estado;
+
+            if (estaQueimada)
+            {
+                estado = "QUEIMADA ";
+            }
+            else if (estaLigada)
+            {
+                estado = "LIGADA ";
+            }
+            else
+            {
+                estado = "DESLIGADA ";
+            }
+
+            Console.WriteLine(" INFORMAÇÕES DA LÂMPADA ");          
+            Console.WriteLine($"  │ Estado:    {estado,-13} │");
+            Console.WriteLine($"  │ Potência:  {potencia} W              │");
+            Console.WriteLine($"  │ Voltagem:  {voltagem} V              │");
+       
+        }
+    }
+
+    // =====================================================================
+    // EXERCÍCIO 3: CLASSE TESTE COM MÉTODO MAIN
+    // =====================================================================
+    // Esta classe contém o método Main para testar
+    // todas as classes desenvolvidas
+    class Teste
+    {
+        static void Main(string[] args)
+        {
+            // =========================================================
+            // TESTE 1: Lâmpada Básica (Exercício 1)
+            // =========================================================
+            Console.WriteLine("═══════════════════════════════════════");
+            Console.WriteLine("  EXERCÍCIO 1: LÂMPADA BÁSICA ");
+            Console.WriteLine("═══════════════════════════════════════\n");
+
+            // Cria uma lâmpada básica
+            Lampada lampadaBasica = new Lampada();
+
+            Console.WriteLine("Criando uma lâmpada básica...");
+            lampadaBasica.ExibirEstado();
+
+            Console.WriteLine("\nLigando a lâmpada...");
+            lampadaBasica.Ligar();
+            lampadaBasica.ExibirEstado();
+
+            Console.WriteLine("\nDesligando a lâmpada...");
+            lampadaBasica.Desligar();
+            lampadaBasica.ExibirEstado();
+
+            Console.WriteLine("\n═══════════════════════════════════════");
+            Console.WriteLine("  EXERCÍCIO 2: LÂMPADA POTÊNCIA/VOLTAGEM ");
+            Console.WriteLine("═══════════════════════════════════════\n");
+
+            // Cria uma lâmpada com potência e voltagem
+            // 60 Watts, 127 Volts
+            LampadaPotenciaVoltagem lampadaCom specs = new LampadaPotenciaVoltagem(60, 127);
+
+            Console.WriteLine("Criando lâmpada de 60W - 127V...");
+            lampadaCom specs.ExibirInformacoes();
+
+            Console.WriteLine("\n--- Ligando a lâmpada ---");
+            lampadaCom specs.Ligar();
+            lampadaCom specs.ExibirInformacoes();
+
+            Console.WriteLine("\n--- Alterando potência para 100W ---");
+            lampadaCom specs.SetPotencia(100);
+            lampadaCom specs.ExibirInformacoes();
+
+            Console.WriteLine("\n--- Desligando a lâmpada ---");
+            lampadaCom specs.Desligar();
+            lampadaCom specs.ExibirInformacoes();
+
+            // =========================================================
+            // TESTE 3: Lâmpada com Risco de Queimar (Exercício 4)
+            // =========================================================
+            Console.WriteLine("\n═══════════════════════════════════════");
+            Console.WriteLine("  EXERCÍCIO 4: LÂMPADA COM RISCO DE QUEIMAR ");
+            Console.WriteLine("═══════════════════════════════════════\n");
+
+            Console.WriteLine("Criando lâmpada de 60W - 127V com 15% de chance de queimar...");
+            
+            // Cria várias tentativas para mostrar o comportamento
+            for (int tentativa = 1; tentativa <= 5; tentativa++)
+            {
+                Console.WriteLine($"\n--- Tentativa {tentativa} de ligação ---");
+                
+                // Cria uma nova lâmpada (não queimada)
+                LampadaComQueima lampadaQueima = new LampadaComQueima(60, 127);
+                
+                lampadaQueima.ExibirInformacoes();
+                
+                Console.WriteLine("\nTentando ligar...");
+                lampadaQueima.Ligar();
+                
+                lampadaQueima.ExibirInformacoes();
+            }
+
+            // =========================================================
+            //  TESTE 4: Simulando uma lâmpada sendo trocada
+            // =========================================================
+            Console.WriteLine("\n═══════════════════════════════════════");
+            Console.WriteLine("  TESTE EXTRA: TROCA DE LÂMPADA ");
+            Console.WriteLine("═══════════════════════════════════════\n");
+
+            LampadaComQueima lampadaTeste = new LampadaComQueima(60, 127);
+            
+            Console.WriteLine("Lâmpada nova:");
+            lampadaTeste.ExibirInformacoes();
+
+            // Tenta ligar várias vezes até queimar
+            Console.WriteLine("\nTentando ligar repetidamente até queimar...");
+            int ligacoes = 0;
+            
+            while (!lampadaTeste.GetEstaQueimada())
+            {
+                ligacoes++;
+                lampadaTeste.Ligar();
+                lampadaTeste.Desligar();
+            }
+
+            Console.WriteLine($"\nA lâmpada queimou após {ligacoes} ligações!");
+            lampadaTeste.ExibirInformacoes();
+
+            Console.WriteLine("\n--- Realizando a troca da lâmpada ---");
+            lampadaTeste.Trocar();
+            lampadaTeste.ExibirInformacoes();
+        
+            Console.WriteLine("Pressione qualquer tecla para sair...");
+            Console.ReadKey();
+        }
+    }
+}

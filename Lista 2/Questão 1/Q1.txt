@@ -1,0 +1,94 @@
+LISTA 2, QUESTÃO 1
+
+public class Vehicle
+    {
+        public int quantityOccupants { get; set; }
+        public int quantityWheels { get; set; }
+        public double capacityMaxTank { get; set; }
+        public double levelTankPercentage { get; set; }
+        private double consumptionAverage;
+        private double mileageCurrent;
+
+        public double Autonomy // Propriedade para leitura. Sempre que o usuário acessar, o código dentro do get é executado.
+        {
+            get {
+                double litersAvailable = capacityMaxTank * (levelTankPercentage / 100.0);
+                return litersAvailable * consumptionAverage;
+            }
+        }
+
+        public double MileageCurrent // Get e set da quilômetragem atual.
+        {
+            get { return mileageCurrent; }
+            set
+            {
+                if (value < 0)
+                {
+                    mileageCurrent = 0;
+                } else if (value > 999999)
+                {
+                    mileageCurrent = 999999;
+                } else
+                {
+                    mileageCurrent = value;
+                }
+            }
+        }
+
+        public double ConsumptionAverage // Get e set do consumo médio.
+        {
+            get { return consumptionAverage; }
+            set
+            {
+                if (value > 0)
+                {
+                    consumptionAverage = value;
+                }
+            }
+        }
+    }
+
+public class Car : Vehicle
+    {
+        public string Model { get; set; }
+        public int quantityDoors { get; set; }
+
+        public Car()
+        {
+            Model = "";
+            quantityDoors = 4;
+        }
+
+        public Car(string Model, int quantityDoors, int quantityOccupants, int quantityWheels,
+        double capacityMaxTank, double levelTankPercentage, double consumptionAverage, double mileageCurrent)
+        {
+            this.Model = Model;
+            this.quantityDoors = quantityDoors;
+            this.quantityOccupants = quantityOccupants;
+            this.quantityWheels = quantityWheels;
+            this.capacityMaxTank = capacityMaxTank;
+            this.levelTankPercentage = levelTankPercentage;
+            this.ConsumptionAverage = consumptionAverage;
+            this.MileageCurrent = mileageCurrent;
+        }
+
+        public double Cross(double quantityMileage)
+        {
+            if (quantityMileage <= 0)
+            {
+                return MileageCurrent;
+            }
+
+            double newMileage = MileageCurrent + quantityMileage;
+
+            if (newMileage > 999999)
+            {
+                MileageCurrent = 999999;
+            } else
+            {
+                MileageCurrent = newMileage;
+            }
+
+            return MileageCurrent;
+        }
+    }

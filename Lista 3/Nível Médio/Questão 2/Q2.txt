@@ -1,0 +1,185 @@
+Lista de Exercicios III | Nivel Médio - Questão 2
+
+using System;
+
+namespace ClassePonto
+{
+    // ============================================
+    //  CLASSE PONTO
+    // ============================================
+    // Esta classe representa um ponto no plano cartesiano
+    // com coordenadas X e Y
+    class Ponto
+    {
+        // ============================================
+        // PROPRIEDADES DA CLASSE
+        // ============================================
+
+        // Armazena a coordenada X do ponto
+        public double X { get; set; }
+
+        // Armazena a coordenada Y do ponto
+        public double Y { get; set; }
+
+        // ============================================
+        // CONSTRUTOR 1: Sem parâmetros
+        // ============================================
+        // Cria um ponto na origem (0, 0)
+        // Este construtor é chamado quando não passamos
+   
+
+        public Ponto() : this(0, 0)
+        {
+            // Este construtor delega a inicialização
+            // para o construtor com dois parâmetros
+            // passando (0, 0) como valores padrão
+        }
+
+        // ============================================
+        //  CONSTRUTOR 2: Com dois parâmetros (X, Y)
+        // ============================================
+        // Cria um ponto com coordenadas específicas
+        // Recebe os valores de X e Y como parâmetros
+
+        public Ponto(double x, double y)
+        {
+            X = x;
+            Y = y;
+        }
+
+        // ============================================
+        //  CONSTRUTOR 3: Copia de outro ponto
+        // ============================================
+        // Cria um novo ponto a partir de outro ponto
+        // Recebe um objeto Ponto como parâmetro e
+        // copia suas coordenadas
+
+        public Ponto(Ponto pontoExistente)
+        {
+            // Verificamos se o ponto não é nulo
+            if (pontoExistente != null)
+            {
+                X = pontoExistente.X;
+                Y = pontoExistente.Y;
+            }
+            else
+            {
+                // Se o ponto for nulo, criamos na origem
+                X = 0;
+                Y = 0;
+            }
+        }
+
+        // ============================================
+        // MÉTODO PARA EXIBIR INFORMAÇÕES
+        // ============================================
+
+        public string ObterCoordenadas()
+        {
+            return $"({X:F2}, {Y:F2})";
+        }
+
+        // ============================================
+        //  MÉTODO PARA CALCULAR DISTÂNCIA
+        // ============================================
+        // Calcula a distância entre este ponto e outro
+
+        public double CalcularDistancia(Ponto outroPonto)
+        {
+            if (outroPonto == null)
+            {
+                Console.WriteLine("Erro: ponto de referência é nulo!");
+                return 0;
+            }
+
+            // Teorema de Pitágoras: a² + b² = c²
+            double diferencaX = outroPonto.X - X;
+            double diferencaY = outroPonto.Y - Y;
+            double distancia = Math.Sqrt(
+                (diferencaX * diferencaX) + 
+                (diferencaY * diferencaY)
+            );
+
+            return distancia;
+        }
+    }
+
+    // ============================================
+    //  CLASSE PRINCIPAL (PROGRAM)
+    // ============================================
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("========================================");
+            Console.WriteLine("CLASSE PONTO - PLANO CARTESIANO");
+            Console.WriteLine("========================================");
+
+            // ============================================
+            //  TESTE 1: Construtor sem parâmetros
+            // ============================================
+            // Cria um ponto na origem (0, 0)
+
+            Console.WriteLine("\n--- TESTE 1: Construtor sem parâmetros ---");
+            Ponto ponto1 = new Ponto();
+            Console.WriteLine($"Ponto 1 (origem): {ponto1.ObterCoordenadas()}");
+
+            // ============================================
+            //  TESTE 2: Construtor com X e Y
+            // ============================================
+            // Cria um ponto com coordenadas específicas
+
+            Console.WriteLine("\n--- TESTE 2: Construtor com X e Y ---");
+            Ponto ponto2 = new Ponto(5.5, 3.2);
+            Console.WriteLine($"Ponto 2: {ponto2.ObterCoordenadas()}");
+
+            // ============================================
+            //  TESTE 3: Construtor de copia
+            // ============================================
+            // Cria um novo ponto copiando outro
+
+            Console.WriteLine("\n--- TESTE 3: Construtor de cópia ---");
+            Ponto ponto3 = new Ponto(ponto2);
+            Console.WriteLine($"Ponto 3 (cópia do Ponto 2): {ponto3.ObterCoordenadas()}");
+
+            // ============================================
+            // TESTE 4: Modificando o originl
+            // ============================================
+            // Demonstra que a cópia é independente
+
+            Console.WriteLine("\n--- TESTE 4: Cópia independente ---");
+            ponto2.X = 100; // Modificamos o ponto original
+            Console.WriteLine($"Ponto 2 modificado: {ponto2.ObterCoordenadas()}");
+            Console.WriteLine($"Ponto 3 (cópia original): {ponto3.ObterCoordenadas()}");
+            Console.WriteLine(" A cópia permanece inalterada!");
+
+            // ============================================
+            //  TESTE 5: Cálculo de distância
+            // ============================================
+
+            Console.WriteLine("\n--- TESTE 5: Cálculo de distância ---");
+            Ponto pontoA = new Ponto(0, 0);
+            Ponto pontoB = new Ponto(3, 4);
+            double distancia = pontoA.CalcularDistancia(pontoB);
+            Console.WriteLine($"Distância entre {pontoA.ObterCoordenadas()} e {pontoB.ObterCoordenadas()}: {distancia:F2}");
+            Console.WriteLine(" Esperado: 5 (triângulo 3-4-5)");
+
+            // ============================================
+            //  TESTE 6: Entrada do usuário
+            // ============================================
+
+            Console.WriteLine("\n--- TESTE 6: Criando ponto personalizado ---");
+            Console.Write("Digite a coordenada X: ");
+            double xUsuario = double.Parse(Console.ReadLine());
+
+            Console.Write("Digite a coordenada Y: ");
+            double yUsuario = double.Parse(Console.ReadLine());
+
+            Ponto pontoUsuario = new Ponto(xUsuario, yUsuario);
+            Console.WriteLine($"\n Ponto criado: {pontoUsuario.ObterCoordenadas()}");
+
+            Console.WriteLine("\nPressione qualquer tecla para sair...");
+            Console.ReadKey();
+        }
+    }
+}

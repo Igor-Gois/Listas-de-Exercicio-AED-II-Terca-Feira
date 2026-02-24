@@ -1,0 +1,93 @@
+LISTA 1, QUESTÃO 23
+
+abstract class GeometricFigure
+    {
+        public abstract double CalculateArea();
+    }
+
+
+class Square : GeometricFigure
+    {
+        public double Side { get; set; }
+
+        public Square(double Side)
+        {
+            this.Side = Side;
+        }
+
+        public override double CalculateArea()
+        {
+            return Side * Side;
+        }
+    }
+
+
+class Rectangle : GeometricFigure
+    {
+        public double Base { get; set; }
+        public double Height { get; set; }
+
+        public Rectangle(double Base, double Height)
+        {
+            this.Base = Base;
+            this.Height = Height;
+        }
+
+        public override double CalculateArea()
+        {
+            return Base * Height;
+        }
+    }
+
+
+class Triangle : GeometricFigure
+    {
+        public double Base { get; set; }
+        public double Height { get; set; }
+
+        public Triangle(double Base, double Height)
+        {
+            this.Base = Base;
+            this.Height = Height;
+        }
+
+        public override double CalculateArea()
+        {
+            return (Base * Height) / 2;
+        }
+    }
+
+
+class Circle : GeometricFigure
+    {
+        public double Ray { get; set; }
+
+        public Circle(double Ray)
+        {
+            Ray = Ray;
+        }
+
+        public override double CalculateArea()
+        {
+            return Math.PI * Ray * Ray;
+        }
+    }
+
+class Program
+    {
+        static void Main(string[] args)
+        {
+            GeometricFigure[] figures =
+            {
+                new Square(4),
+                new Rectangle(5, 3),
+                new Triangle(6, 2),
+                new Circle(3)
+            };
+
+            foreach (GeometricFigure figure in figures)
+            {
+                Console.WriteLine($"Área: {figure.CalculateArea():F2, CultureInfo.InvariantCulture}");
+            }
+        }
+    }

@@ -1,0 +1,5 @@
+Lista de Exercícios I Questão 7
+
+a) O Programa A, pois o "-1" não é impresso.
+
+b) Para corrigir a solução é necessário testar o valor lido antes de imprimi-lo, incluindo uma condição que impeça a impressão quando o código for "-1".
